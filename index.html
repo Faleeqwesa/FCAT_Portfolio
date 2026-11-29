@@ -1,1 +1,496 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Investing, Made Clearer | UX Research Case Study</title>
+<style>
+:root {
+  --forest: #123d2c;
+  --green: #28734e;
+  --mint: #dff1e5;
+  --pale: #f2f8f3;
+  --lime: #c8e78b;
+  --cream: #fbfcf7;
+  --ink: #20342a;
+  --muted: #65776c;
+  --line: #dce7de;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font: 16px/1.65 Inter, system-ui, sans-serif;
+}
+a { color: inherit; text-decoration: none; }
+
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: #fbfcf7ed;
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+  padding: 14px 6vw;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.logo {
+  font-weight: 900;
+  letter-spacing: -.05em;
+  color: var(--forest);
+}
+.logo span { color: var(--green); }
+.navlinks {
+  display: flex;
+  gap: 22px;
+  font-size: .83rem;
+  color: var(--muted);
+}
+.navlinks a:hover { color: var(--green); }
+
+.hero {
+  background:
+    radial-gradient(circle at 85% 20%, #c8e78b30, transparent 25%),
+    linear-gradient(130deg, #103927, #26734c);
+  color: white;
+  padding: 90px 7vw 76px;
+  position: relative;
+  overflow: hidden;
+}
+.hero:after {
+  content: "";
+  position: absolute;
+  width: 450px;
+  height: 450px;
+  border: 1px solid #ffffff30;
+  border-radius: 50%;
+  right: -100px;
+  bottom: -300px;
+  box-shadow: 0 0 0 55px #ffffff08, 0 0 0 110px #ffffff08;
+}
+.wrap {
+  max-width: 1100px;
+  margin: auto;
+  position: relative;
+  z-index: 1;
+}
+.eyebrow, .kicker {
+  font-size: .72rem;
+  font-weight: 850;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--lime);
+}
+h1 {
+  font-size: clamp(2.8rem, 7vw, 5.6rem);
+  line-height: .98;
+  letter-spacing: -.065em;
+  max-width: 820px;
+  margin: 20px 0;
+}
+.hero p {
+  max-width: 670px;
+  color: #ffffffd6;
+  font-size: 1.1rem;
+}
+.meta {
+  display: flex;
+  gap: 34px;
+  flex-wrap: wrap;
+  margin-top: 40px;
+}
+.meta div {
+  border-left: 1px solid #ffffff66;
+  padding-left: 13px;
+}
+.meta b { display: block; }
+.meta small { color: #ffffffad; }
+
+.chart {
+  position: absolute;
+  right: 11%;
+  top: 52%;
+  transform: translateY(-50%) rotate(5deg);
+  background: #f8fff7;
+  color: var(--forest);
+  padding: 22px;
+  border-radius: 22px;
+  width: 230px;
+  box-shadow: 0 22px 60px #001b1070;
+}
+.chart small { color: #718477; }
+.chart strong {
+  display: block;
+  font-size: 1.7rem;
+  letter-spacing: -.06em;
+}
+.chart svg { width: 100%; margin-top: 8px; }
+
+main {
+  max-width: 1100px;
+  margin: auto;
+  padding: 0 6vw 90px;
+}
+section {
+  padding-top: 78px;
+  scroll-margin-top: 70px;
+}
+.kicker { color: var(--green); }
+h2 {
+  font-size: clamp(2rem, 4vw, 3.1rem);
+  line-height: 1.06;
+  letter-spacing: -.055em;
+  color: var(--forest);
+  margin: 8px 0 16px;
+}
+.lead {
+  max-width: 760px;
+  color: #53675b;
+  font-size: 1.07rem;
+}
+.grid {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 18px;
+  margin-top: 26px;
+}
+.card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: 0 12px 40px #123d2c0c;
+}
+.soft { background: var(--pale); box-shadow: none; }
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.stat {
+  background: var(--pale);
+  border-radius: 16px;
+  padding: 17px;
+}
+.stat b {
+  display: block;
+  color: var(--green);
+  font-size: 2rem;
+  letter-spacing: -.06em;
+}
+.stat span { font-size: .8rem; color: var(--muted); }
+
+.problem {
+  margin-top: 20px;
+  background: var(--forest);
+  color: white;
+  border-radius: 22px;
+  padding: 30px;
+  display: grid;
+  grid-template-columns: .8fr 1.2fr;
+  gap: 24px;
+}
+.problem h3 { color: var(--lime); font-size: 1.35rem; }
+.problem p { margin: 0; color: #ffffffd0; }
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.tag {
+  background: var(--mint);
+  color: var(--forest);
+  font-size: .75rem;
+  font-weight: 750;
+  padding: 6px 11px;
+  border-radius: 30px;
+}
+.twocol {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 24px;
+}
+.list { padding-left: 20px; color: #596c60; }
+.list li { margin: 8px 0; }
+
+.process { display: grid; gap: 12px; margin-top: 25px; }
+.process article {
+  display: grid;
+  grid-template-columns: 46px 1fr;
+  gap: 15px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  padding: 19px;
+}
+.num {
+  width: 40px;
+  height: 40px;
+  border-radius: 13px;
+  background: var(--mint);
+  color: var(--green);
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+}
+.process h3, .card h3 { margin: 0 0 5px; color: var(--forest); }
+.process p, .card p { margin: 0; color: #607166; }
+
+.insights {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px;
+  margin-top: 22px;
+}
+.insight {
+  background: var(--pale);
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  padding: 21px;
+}
+.insight small {
+  color: var(--green);
+  font-weight: 850;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.evidence {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 13px;
+  margin-top: 18px;
+}
+.placeholder {
+  min-height: 145px;
+  border: 1.5px dashed #9db9a5;
+  border-radius: 17px;
+  background: #f6faf5;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 20px;
+  color: #718477;
+}
+.placeholder b { display: block; color: var(--green); }
+
+.opps {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 12px;
+  margin-top: 23px;
+}
+.opp {
+  background: var(--forest);
+  color: white;
+  padding: 20px;
+  border-radius: 17px;
+  min-height: 160px;
+}
+.opp:nth-child(even) { background: #e5f2e7; color: var(--forest); }
+.opp .icon { font-size: 1.4rem; color: var(--lime); }
+.opp:nth-child(even) .icon { color: var(--green); }
+.opp h3 { margin: 8px 0 5px; color: inherit; }
+.opp p { font-size: .85rem; opacity: .8; margin: 0; }
+
+.reflection {
+  margin-top: 20px;
+  padding: 29px;
+  border-radius: 22px;
+  background: linear-gradient(130deg,#e7f3e8,#f7faef);
+  border: 1px solid var(--line);
+  color: #53675b;
+}
+.note { font-size: .78rem; color: #78877d; margin-top: 16px; }
+.footer {
+  background: #0b2d21;
+  color: white;
+  text-align: center;
+  padding: 32px 6vw;
+}
+.footer small {
+  display: block;
+  color: #ffffff9c;
+  margin-top: 4px;
+}
+
+@media(max-width:800px) {
+  .chart { opacity: .18; right: -2%; width: 210px; }
+  .grid, .problem, .twocol { grid-template-columns: 1fr; }
+  .opps { grid-template-columns: 1fr 1fr; }
+  .evidence { grid-template-columns: 1fr; }
+}
+@media(max-width:560px) {
+  .navlinks { gap: 12px; max-width: 65vw; overflow: auto; white-space: nowrap; }
+  .navlinks a:nth-child(n+4) { display: none; }
+  .hero { padding: 65px 6vw; }
+  .meta { gap: 15px; }
+  main { padding: 0 6vw 65px; }
+  section { padding-top: 60px; }
+  .insights { grid-template-columns: 1fr; }
+  .problem { padding: 24px; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="nav">
+  <a class="logo" href="#top">FIELDNOTES<span>.</span></a>
+  <nav class="navlinks">
+    <a href="#overview">Overview</a>
+    <a href="#research">Research</a>
+    <a href="#process">Process</a>
+    <a href="#findings">Findings</a>
+    <a href="#opportunities">Opportunities</a>
+  </nav>
+</header>
+
+<div class="hero" id="top">
+  <div class="wrap">
+    <div class="eyebrow">UX research · Financial accessibility</div>
+    <h1>Making digital investing feel a little less complicated.</h1>
+    <p>Researching how financial platforms can better support people processing financial information, navigating complex tasks, and making decisions with confidence.</p>
+    <div class="meta">
+      <div><b>5 participants</b><small>One-on-one interviews</small></div>
+      <div><b>FCAT Accessibility</b><small>Project partner</small></div>
+      <div><b>Research & discovery</b><small>Project focus</small></div>
+    </div>
+  </div>
+  <div class="chart" aria-hidden="true">
+    <small>THE GOAL</small>
+    <strong>More confidence</strong>
+    <small>Financial clarity, step by step</small>
+    <svg viewBox="0 0 220 70" fill="none">
+      <path d="M3 60 C35 55 42 37 70 45 S108 20 135 31 S175 5 217 4" stroke="#28734e" stroke-width="4" stroke-linecap="round"/>
+      <path d="M3 60 C35 55 42 37 70 45 S108 20 135 31 S175 5 217 4 L217 70 L3 70Z" fill="#dff1e5"/>
+    </svg>
+  </div>
+</div>
+
+<main>
+<section id="overview">
+  <div class="kicker">01 / The project</div>
+  <h2>Understanding the experience first.</h2>
+  <p class="lead">This project was done with the FCAT Accessibility team. We wanted to understand how people with cognitive needs experience financial platforms and what can make banking and investing easier to understand and navigate.</p>
+  <div class="grid">
+    <div class="card">
+      <h3>The big picture</h3>
+      <p>Financial platforms can have dense information, unfamiliar terms, and complicated steps. For some people, this can make financial decisions feel frustrating or overwhelming, leading to hesitation and uncertainty.</p>
+      <div class="tags">
+        <span class="tag">Cognitive accessibility</span>
+        <span class="tag">Financial confidence</span>
+        <span class="tag">Digital investing</span>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>05</b><span>People interviewed</span></div>
+      <div class="stat"><b>04</b><span>Major insights</span></div>
+      <div class="stat"><b>01</b><span>Systems map</span></div>
+      <div class="stat"><b>04</b><span>Opportunity areas</span></div>
+    </div>
+  </div>
+  <div class="problem">
+    <div>
+      <div class="eyebrow">The problem space</div>
+      <h3>Financial information isn't always easy to process.</h3>
+    </div>
+    <p>When information is difficult to understand or a task has too many steps, users may feel unsure about what to do next. We explored how digital financial experiences could better support understanding, navigation, and confident decision-making.</p>
+  </div>
+</section>
+
+<section id="research">
+  <div class="kicker">02 / Research focus</div>
+  <h2>Who we wanted to learn from.</h2>
+  <p class="lead">We focused on adults managing their finances whose cognitive needs can make financial information harder to process and act on.</p>
+  <div class="twocol">
+    <div class="card soft">
+      <h3>What we wanted to understand</h3>
+      <ul class="list">
+        <li>How people understand financial information and terminology.</li>
+        <li>Where they get stuck when navigating financial platforms.</li>
+        <li>How they make financial decisions and what support they use.</li>
+        <li>What helps them feel more confident managing money.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Our approach</h3>
+      <p>We used a screener through Tetra to find participants who fit our research focus, then conducted five interviews using a shared interview guide.</p>
+      <p class="note">Add a short anonymous participant overview here if your assignment allows it.</p>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="kicker">03 / My process</div>
+  <h2>From a broad problem to focused opportunities.</h2>
+  <p class="lead">Our process moved from defining the opportunity space to speaking with participants, making sense of what we heard, and identifying where design could help.</p>
+  <div class="process">
+    <article><div class="num">01</div><div><h3>Frame the opportunity</h3><p>Defined our focus around cognitive accessibility in digital financial services and the people we wanted to learn from.</p></div></article>
+    <article><div class="num">02</div><div><h3>Screen and recruit</h3><p>Created a screener through Tetra to identify participants whose experiences connected to our research.</p></div></article>
+    <article><div class="num">03</div><div><h3>Develop the interview guide</h3><p>Prepared questions about financial experiences, challenges, and decision-making so interviews had a consistent structure.</p></div></article>
+    <article><div class="num">04</div><div><h3>Select participants</h3><p>Selected five participants who met our research criteria.</p></div></article>
+    <article><div class="num">05</div><div><h3>Conduct interviews</h3><p>Talked with all five participants about managing money and using financial platforms.</p></div></article>
+    <article><div class="num">06</div><div><h3>Synthesize the research</h3><p>Reviewed the interviews, identified four major insights, collected participant quotes, and created a systems map.</p></div></article>
+    <article><div class="num">07</div><div><h3>Develop How Might We questions</h3><p>Translated our findings into HMW questions and opportunity areas to guide future design exploration.</p></div></article>
+  </div>
+</section>
+
+<section id="findings">
+  <div class="kicker">04 / What we heard</div>
+  <h2>Turning conversations into patterns.</h2>
+  <p class="lead">Across five interviews, we looked for recurring experiences, what participants found helpful, and where financial platforms created frustration.</p>
+  <div class="insights">
+    <div class="insight"><small>Research output 01</small><h3>Four major insights</h3><p>Add the exact four insight statements from your synthesis here. Keep each one tied to interview evidence.</p></div>
+    <div class="insight"><small>Research output 02</small><h3>Participant quote bank</h3><p>Collected quotes that helped show where participants experienced confusion, frustration, or uncertainty.</p></div>
+    <div class="insight"><small>Research output 03</small><h3>Systems map</h3><p>Mapped the different people and factors that can influence how someone manages money.</p></div>
+    <div class="insight"><small>Research output 04</small><h3>Personas</h3><p>Use the three personas to communicate patterns from the research, alongside the interview evidence.</p></div>
+  </div>
+  <div class="evidence">
+    <div class="placeholder"><div><b>Interview quote</b>Add a real, approved participant quote here.</div></div>
+    <div class="placeholder"><div><b>Research artifact</b>Add a photo of synthesis notes or your quote bank.</div></div>
+    <div class="placeholder"><div><b>Systems map</b>Add your actual systems map image here.</div></div>
+  </div>
+</section>
+
+<section id="opportunities">
+  <div class="kicker">05 / Where we could go next</div>
+  <h2>Research became design opportunities.</h2>
+  <p class="lead">We used our findings to identify areas where financial platforms could better support people as they understand information and move through tasks.</p>
+  <div class="opps">
+    <div class="opp"><div class="icon">↗</div><h3>Information overload</h3><p>Explore built-in help, clearer explanations, short videos, and pictures.</p></div>
+    <div class="opp"><div class="icon">▤</div><h3>Progressive disclosure</h3><p>Break information into smaller sections and more manageable steps.</p></div>
+    <div class="opp"><div class="icon">◒</div><h3>Visualizations</h3><p>Use visuals, simple charts, and clear number presentations to support understanding.</p></div>
+    <div class="opp"><div class="icon">⌘</div><h3>Navigation</h3><p>Make it easier to move through the platform and find relevant account information.</p></div>
+  </div>
+  <div class="card soft" style="margin-top:18px">
+    <h3>How Might We…</h3>
+    <p>Add your final HMW questions here, using the exact wording from your team's research presentation.</p>
+  </div>
+</section>
+
+<section id="reflection">
+  <div class="kicker">06 / Reflection</div>
+  <h2>What I took away.</h2>
+  <div class="reflection">
+    <p>This project showed me how important it is to define a focused audience and listen closely to people's actual experiences. I also learned that interviews need structure but should still leave room for follow-up questions. Since banking and investing can mean different things to different people, being specific with research questions matters.</p>
+    <p>Next time, I would think more about what we can observe during interviews and how to make participants comfortable sharing personal experiences. The research gave us a stronger understanding of the problem and a clearer starting point for future design work.</p>
+  </div>
+  <p class="note">Before publishing: add your real interview quotes, exact four insights, final HMW wording, and images of your research artifacts. Remove the placeholders.</p>
+</section>
+</main>
+
+<footer class="footer">
+  <b>Research & Experience Design for Cognitive Accessibility</b>
+  <small>FCAT Accessibility · UX Research Case Study</small>
+</footer>
+
+</body>
+</html>
