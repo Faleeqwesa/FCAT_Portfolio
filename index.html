@@ -98,19 +98,6 @@ h1 {
   color: #ffffffd6;
   font-size: 1.1rem;
 }
-.meta {
-  display: flex;
-  gap: 34px;
-  flex-wrap: wrap;
-  margin-top: 40px;
-}
-.meta div {
-  border-left: 1px solid #ffffff66;
-  padding-left: 13px;
-}
-.meta b { display: block; }
-.meta small { color: #ffffffad; }
-
 .chart {
   position: absolute;
   right: 11%;
@@ -153,12 +140,6 @@ h2 {
   color: #53675b;
   font-size: 1.07rem;
 }
-.grid {
-  display: grid;
-  grid-template-columns: 1.2fr .8fr;
-  gap: 18px;
-  margin-top: 26px;
-}
 .card {
   background: white;
   border: 1px solid var(--line);
@@ -198,20 +179,6 @@ h2 {
 .problem h3 { color: var(--lime); font-size: 1.35rem; }
 .problem p { margin: 0; color: #ffffffd0; }
 
-.tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 18px;
-}
-.tag {
-  background: var(--mint);
-  color: var(--forest);
-  font-size: .75rem;
-  font-weight: 750;
-  padding: 6px 11px;
-  border-radius: 30px;
-}
 .twocol {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -262,24 +229,11 @@ h2 {
   letter-spacing: .1em;
   text-transform: uppercase;
 }
-.evidence {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 13px;
-  margin-top: 18px;
+.quote-list {
+  padding-left: 20px;
+  color: #596c60;
 }
-.placeholder {
-  min-height: 145px;
-  border: 1.5px dashed #9db9a5;
-  border-radius: 17px;
-  background: #f6faf5;
-  display: grid;
-  place-items: center;
-  text-align: center;
-  padding: 20px;
-  color: #718477;
-}
-.placeholder b { display: block; color: var(--green); }
+.quote-list li { margin: 10px 0; }
 
 .opps {
   display: grid;
@@ -309,6 +263,7 @@ h2 {
   color: #53675b;
 }
 .note { font-size: .78rem; color: #78877d; margin-top: 16px; }
+
 .footer {
   background: #0b2d21;
   color: white;
@@ -320,12 +275,11 @@ h2 {
   color: #ffffff9c;
   margin-top: 4px;
 }
-  
+
 .persona-analysis {
   display: grid;
   gap: 16px;
 }
-
 .persona-stage {
   display: flex;
   align-items: flex-start;
@@ -335,7 +289,6 @@ h2 {
   border-radius: 14px;
   background: #ffffff0d;
 }
-
 .stage-number {
   background: #c8e78b;
   color: #123d2c;
@@ -347,30 +300,25 @@ h2 {
   place-items: center;
   font-size: .8rem;
 }
-
 .persona-stage h4 {
   color: #c8e78b;
   margin: 0 0 4px;
 }
-
 .persona-stage p {
   color: #ffffffd0;
   margin: 0;
   font-size: .9rem;
 }
 
-
 @media(max-width:800px) {
   .chart { opacity: .18; right: -2%; width: 210px; }
-  .grid, .problem, .twocol { grid-template-columns: 1fr; }
+  .problem, .twocol { grid-template-columns: 1fr; }
   .opps { grid-template-columns: 1fr 1fr; }
-  .evidence { grid-template-columns: 1fr; }
 }
 @media(max-width:560px) {
   .navlinks { gap: 12px; max-width: 65vw; overflow: auto; white-space: nowrap; }
-  .navlinks a:nth-child(n+4) { display: none; }
+  .navlinks a:nth-child(n+5) { display: none; }
   .hero { padding: 65px 6vw; }
-  .meta { gap: 15px; }
   main { padding: 0 6vw 65px; }
   section { padding-top: 60px; }
   .insights { grid-template-columns: 1fr; }
@@ -380,7 +328,6 @@ h2 {
 </head>
 
 <body>
-
 <header class="nav">
   <a class="logo" href="#top">DESIGNTK 520<span>.</span></a>
   <nav class="navlinks">
@@ -389,6 +336,7 @@ h2 {
     <a href="#process">Process</a>
     <a href="#findings">Findings</a>
     <a href="#opportunities">Opportunities</a>
+    <a href="#reflection">Reflection</a>
   </nav>
 </header>
 
@@ -415,20 +363,33 @@ h2 {
   <h2>Understanding the experience first.</h2>
   <p class="lead">This project was done with the FCAT Accessibility team. We wanted to understand how people with cognitive needs experience financial platforms and what can make banking and investing easier to understand and navigate.</p>
   <p><small>This was done in a group of 4 people: Fatima Abdul Aleem, Jonathan Walker, Oliva Rose, and Rachel Chen.</small></p>
- 
-    <div class="stats">
-      <div class="stat"><b>05</b><span>People interviewed</span></div>
-      <div class="stat"><b>04</b><span>Major insights</span></div>
-      <div class="stat"><b>03</b><span>Design principles</span></div>
-      <div class="stat"><b>03</b><span>Persona areas</span></div>
-    </div>
+
+  <div class="stats">
+    <div class="stat"><b>05</b><span>People interviewed</span></div>
+    <div class="stat"><b>04</b><span>Major insights</span></div>
+    <div class="stat"><b>03</b><span>Design principles</span></div>
+    <div class="stat"><b>03</b><span>Persona areas</span></div>
   </div>
+
   <div class="problem">
     <div>
       <div class="eyebrow">The problem</div>
       <h3>Financial information isn't always easy to process.</h3>
     </div>
     <p>When information is difficult to understand or a task has too many steps, users may feel unsure about what to do next. We explored how investing experiences could better support understanding, navigation, and confident decision-making.</p>
+  </div>
+
+  <div class="twocol">
+    <div class="card soft">
+      <h3>My role</h3>
+      <p>I worked with a team of four to plan and conduct research around cognitive accessibility in financial platforms. I helped organize our weekly meetings, brainstorm research directions, develop our approach, and work with the team to turn interview findings into opportunities.</p>
+      <p class="note">Add or adjust this description to reflect your exact contributions.</p>
+    </div>
+    <div class="card">
+      <h3>Team</h3>
+      <p>Fatima Abdul Aleem, Jonathan Walker, Oliva Rose, and Rachel Chen.</p>
+      <p class="note">Project completed with the FCAT Accessibility team.</p>
+    </div>
   </div>
 </section>
 
@@ -449,7 +410,7 @@ h2 {
     <div class="card">
       <h3>Our approach</h3>
       <p>We used a screener through Tetra to find participants who fit our research focus, then conducted five interviews using a shared interview guide.</p>
-      <p class="note">We flitered our participantes through a series of questions in the beginning of the Terta before selecting them, in order to interview those that fit our target user.</p>
+      <p class="note">We filtered our participants through a series of questions in Tetra before selecting those who fit our target user group.</p>
     </div>
   </div>
 </section>
@@ -457,14 +418,14 @@ h2 {
 <section id="process">
   <div class="kicker">03 / Process</div>
   <h2>From a broad problem to focused opportunities.</h2>
-  <p class="lead">Our process moved from defining the opportunity space to interviewing with participants, analyzing data collected, and identifying How Might We's.</p>
+  <p class="lead">Our process moved from defining the opportunity space to interviewing participants, analyzing the data collected, and identifying How Might We questions.</p>
   <div class="process">
     <article><div class="num">01</div><div><h3>Frame the opportunity</h3><p>Defined our focus around cognitive accessibility in investing spaces.</p></div></article>
-    <article><div class="num">02</div><div><h3>Screen and recruit</h3><p>Created a screener through Tetra to identify participants whose experiences match our target users.</p></div></article>
-    <article><div class="num">03</div><div><h3>Develop the interview guide</h3><p>Prepared questions about financial experiences, challenges, and decision making so interviews had a consistent structure.</p></div></article>
+    <article><div class="num">02</div><div><h3>Screen and recruit</h3><p>Created a screener through Tetra to identify participants whose experiences matched our target users.</p></div></article>
+    <article><div class="num">03</div><div><h3>Develop the interview guide</h3><p>Prepared questions about financial experiences, challenges, and decision-making so interviews had a consistent structure.</p></div></article>
     <article><div class="num">04</div><div><h3>Select participants</h3><p>Selected five participants who met our research criteria.</p></div></article>
     <article><div class="num">05</div><div><h3>Conduct interviews</h3><p>Talked with all five participants about managing money and using financial platforms.</p></div></article>
-    <article><div class="num">06</div><div><h3>Synthesize the research</h3><p>Reviewed the interviews, clustered data four major themes, and created a systems map.</p></div></article>
+    <article><div class="num">06</div><div><h3>Synthesize the research</h3><p>Reviewed the interviews, clustered the data into four major themes, and created a systems map.</p></div></article>
     <article><div class="num">07</div><div><h3>Develop How Might We questions</h3><p>Turned our research into HMW questions and opportunity areas to guide next steps.</p></div></article>
   </div>
 </section>
@@ -472,48 +433,73 @@ h2 {
 <section id="findings">
   <div class="kicker">04 / Findings</div>
   <h2>Turning conversations into patterns.</h2>
-  <p class="lead">Across five interviews, we looked for reocurring themes, what participants found helpful, and where financial platforms created frustration.</p>
+  <p class="lead">Across five interviews, we looked for recurring themes, what participants found helpful, and where financial platforms created frustration.</p>
+
   <div class="insights">
-    <div class="insight"><small>Four Major themes</small><p><ul><li>Information overload</li><li>Progessive disclouser</li><li>Visualizations</li><li>Navigation</li></ul></p></div>
-    <div class="insight"><small>Participant Quotes</small><p><ul><li>Quote 1</li><li>Quote 2</li><li>Quote 3</li><li>Quote 4</li><li>Quote 5</li></ul></p></div>
-    <div class="insight"><small>Systems map</small><p>Mapped the different people and factors that can influence how someone manages finances</p></div>
-    <div class="insight"><small>Three personas</small><p><ul><li>The apprehensive starter</li><li>The determined navigator</li><li>The second guesser</li></ul></p></div>
-  </div>
-
-<div class="problem">
-  <div>
-    <div class="eyebrow">Analysis of Synthesis</div>
-    <h3>Three personas. Three coping strategies. One shared pattern.</h3>
-    <p>Although each persona has a different experience, all three show how much thinking and effort can go into making financial decisions.</p>
-  </div>
-
-  <div class="persona-analysis">
-    <div class="persona-stage">
-      <span class="stage-number">01</span>
-      <div>
-        <h4>Before: Seek Guidance</h4>
-        <p>Find resources, compare advice, and decide what information applies.</p>
-      </div>
+    <div class="insight">
+      <small>Four Major themes</small>
+      <ul class="list">
+        <li>Information overload</li>
+        <li>Progressive disclosure</li>
+        <li>Visualizations</li>
+        <li>Navigation</li>
+      </ul>
     </div>
-
-    <div class="persona-stage">
-      <span class="stage-number">02</span>
-      <div>
-        <h4>During: Switch Tools</h4>
-        <p>Keep track of the task while moving between different sources of information.</p>
-      </div>
+    <div class="insight">
+      <small>Participant Quotes</small>
+      <ul class="quote-list">
+        <li>[Add participant quote 1]</li>
+        <li>[Add participant quote 2]</li>
+        <li>[Add participant quote 3]</li>
+        <li>[Add participant quote 4]</li>
+        <li>[Add participant quote 5]</li>
+      </ul>
+      <p class="note">Add actual participant quotes here later.</p>
     </div>
-
-    <div class="persona-stage">
-      <span class="stage-number">03</span>
-      <div>
-        <h4>After: Recheck Decisions</h4>
-        <p>Interpret, evaluate, and reconsider earlier decisions, even after the task is complete.</p>
-      </div>
+    <div class="insight">
+      <small>Systems map</small>
+      <p>Mapped the different people and factors that can influence how someone manages finances.</p>
+    </div>
+    <div class="insight">
+      <small>Three personas</small>
+      <ul class="list">
+        <li>The apprehensive starter</li>
+        <li>The determined navigator</li>
+        <li>The second guesser</li>
+      </ul>
     </div>
   </div>
-</div>
 
+  <div class="problem">
+    <div>
+      <div class="eyebrow">Analysis of Synthesis</div>
+      <h3>Three personas. Three coping strategies. One shared pattern.</h3>
+      <p>Although each persona has a different experience, all three show how much thinking and effort can go into making financial decisions.</p>
+    </div>
+    <div class="persona-analysis">
+      <div class="persona-stage">
+        <span class="stage-number">01</span>
+        <div>
+          <h4>Before: Seek Guidance</h4>
+          <p>Find resources, compare advice, and decide what information applies.</p>
+        </div>
+      </div>
+      <div class="persona-stage">
+        <span class="stage-number">02</span>
+        <div>
+          <h4>During: Switch Tools</h4>
+          <p>Keep track of the task while moving between different sources of information.</p>
+        </div>
+      </div>
+      <div class="persona-stage">
+        <span class="stage-number">03</span>
+        <div>
+          <h4>After: Recheck Decisions</h4>
+          <p>Interpret, evaluate, and reconsider earlier decisions, even after the task is complete.</p>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
 <section id="opportunities">
@@ -528,7 +514,38 @@ h2 {
   </div>
   <div class="card soft" style="margin-top:18px">
     <h3>How Might We…</h3>
-    <p><ol><li>...recognize moments of cognitive overload before investors feel the need to seek relief themselves?</li><li>…help investors regain clarity without requiring them to take on additional cognitive work?</li><li>…help investors navigate uncertainty without losing their focus, context, or confidence?</li></ol></p>
+    <ol class="list">
+      <li>...recognize moments of cognitive overload before investors feel the need to seek relief themselves?</li>
+      <li>…help investors regain clarity without requiring them to take on additional cognitive work?</li>
+      <li>…help investors navigate uncertainty without losing their focus, context, or confidence?</li>
+    </ol>
+  </div>
+</section>
+
+<section id="reflection">
+  <div class="kicker">06 / Reflection</div>
+  <h2>What I learned.</h2>
+  <div class="reflection">
+    <p>This project helped me understand how important it is to ask specific questions when researching financial experiences. I also learned that having an interview guide is helpful, but being flexible and asking follow-up questions can lead to better insights.</p>
+    <p>One thing I would improve next time is how we define the audience and distinguish between banking and investing experiences earlier in the research process.</p>
+  </div>
+  <div class="twocol">
+    <div class="card soft">
+      <h3>What worked well</h3>
+      <ul class="list">
+        <li>Keeping the audience more focused helped us get more useful insights.</li>
+        <li>Using a mockup helped participants explain their thinking without sharing personal financial information.</li>
+        <li>Having an interview guide gave the conversations a consistent structure.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>What I would do differently</h3>
+      <ul class="list">
+        <li>Define the audience more clearly earlier in the process.</li>
+        <li>Be more specific about banking versus investing in interview questions.</li>
+        <li>Make more room for observation and follow-up questions during interviews.</li>
+      </ul>
+    </div>
   </div>
 </section>
 </main>
@@ -537,6 +554,5 @@ h2 {
   <b>Research & Experience Design for Cognitive Accessibility</b>
   <small>Accessibility · UX Research Case Study · Fatima Abdul Aleem · Fall 2026</small>
 </footer>
-
 </body>
 </html>
