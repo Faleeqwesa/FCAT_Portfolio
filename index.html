@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Hidden Cost of Investing | UX Research Case Study</title>
+<title>Making Investing Feel a Little Less Overwhelming | UX Research Case Study</title>
 
 <style>
 :root {
@@ -22,7 +22,6 @@
 }
 
 * { box-sizing: border-box; }
-
 html { scroll-behavior: smooth; }
 
 body {
@@ -427,6 +426,54 @@ h2 {
   margin-top: 12px;
 }
 
+.system-map-image {
+  width: 100%;
+  max-width: 600px;
+  margin: 18px auto 0;
+  padding: 10px;
+  background: var(--pale);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.system-map-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.journey {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.journey-card {
+  background: var(--pale);
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  padding: 21px;
+}
+
+.journey-card small {
+  color: var(--green);
+  font-weight: 850;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+}
+
+.journey-card h3 {
+  color: var(--forest);
+  margin: 8px 0;
+}
+
+.journey-card p {
+  color: #596c60;
+  margin: 7px 0;
+}
+
 .opps {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -501,12 +548,6 @@ h2 {
 
 .reflection p { margin-top: 0; }
 
-.note {
-  font-size: .78rem;
-  color: #78877d;
-  margin-top: 16px;
-}
-
 .footer {
   background: #0b2d21;
   color: white;
@@ -523,7 +564,7 @@ h2 {
 @media(max-width:800px) {
   .twocol, .problem { grid-template-columns: 1fr; }
   .stats { grid-template-columns: 1fr 1fr; }
-  .patterns, .personas { grid-template-columns: 1fr; }
+  .patterns, .personas, .journey { grid-template-columns: 1fr; }
   .principles { grid-template-columns: 1fr; }
 }
 
@@ -562,43 +603,48 @@ h2 {
 <div class="hero" id="top">
   <div class="wrap">
     <div class="eyebrow">UX Research · Financial Accessibility · Fall 2026</div>
-    <h1>The Hidden Cost of Investing</h1>
-    <p>Research &amp; experience design for cognitive accessibility in investing.</p>
+    <h1>Making investing feel a little less overwhelming.</h1>
+    <p>
+      Researching how financial platforms can better support people
+      with cognitive needs as they process financial information,
+      navigate complex tasks, and make decisions with confidence.
+    </p>
   </div>
 </div>
 
 <main>
 
-<!-- 01: PROJECT OVERVIEW -->
+<!-- 01: OVERVIEW -->
 
 <section id="overview">
   <div class="kicker">01 / Overview</div>
   <h2>Understanding the experience first.</h2>
 
   <p class="lead">
-    Working with the FCAT team, we explored cognitive accessibility in
-    investing and how people navigate financial information, seek help,
-    and make decisions.
+    Working with the FCAT Accessibility team at Fidelity, we explored
+    how people with cognitive needs experience financial platforms
+    and what could make financial information easier to process,
+    navigate, and act on.
   </p>
 
   <div class="stats">
     <div class="stat"><b>05</b><span>People interviewed</span></div>
-    <div class="stat"><b>03</b><span>Coping patterns</span></div>
+    <div class="stat"><b>04</b><span>Major themes</span></div>
+    <div class="stat"><b>01</b><span>System map</span></div>
     <div class="stat"><b>03</b><span>Personas</span></div>
-    <div class="stat"><b>04</b><span>Opportunity areas</span></div>
   </div>
 
   <div class="problem">
     <div>
-      <div class="eyebrow">The problem space</div>
-      <h3>Investing information can become overwhelming.</h3>
+      <div class="eyebrow">The problem</div>
+      <h3>Financial information isn't always easy to process.</h3>
     </div>
     <p>
-      We looked at digital financial services and Fidelity's platform,
-      focusing on people whose cognitive needs make financial information
-      hard to process and act on. We wanted to understand what happens
-      when people try to find clarity and what they do when information
-      becomes overwhelming.
+      Dense information, unfamiliar terminology, and complicated
+      navigation can make financial decisions difficult. For people
+      with cognitive needs, this can lead to frustration, hesitation,
+      and uncertainty. We wanted to understand these experiences
+      before jumping to solutions.
     </p>
   </div>
 
@@ -606,18 +652,19 @@ h2 {
     <div class="card soft">
       <h3>My role</h3>
       <p>
-        I helped outline what needed to be completed, start brainstorming,
-        and organize our weekly work. I also contributed to the shared
-        research process.
+        I helped organize weekly work, start outlines and brainstorms,
+        prepare for interviews, take notes, and work with my team
+        to turn research into opportunity areas.
       </p>
     </div>
 
     <div class="card">
       <h3>Team &amp; scope</h3>
       <p>
-        I worked with Jonathan, Olivia, and Rachel. Our work focused on
-        research and discovery, including participant screening,
-        interviews, synthesis, and identifying opportunities.
+        I worked with Jonathan, Olivia, and Rachel. Our work focused
+        on research and discovery: recruiting, interviewing five
+        people, synthesizing findings, and identifying opportunities.
+        We did not design or test a final product.
       </p>
     </div>
   </div>
@@ -638,27 +685,26 @@ h2 {
   <h2>Who we wanted to learn from.</h2>
 
   <p class="lead">
-    We focused on adults whose cognitive needs make financial
-    information hard to process and act on.
+    We focused on adults managing their finances whose cognitive
+    needs can make financial information harder to process and act on.
   </p>
 
   <div class="twocol">
     <div class="card soft">
-      <h3>Research focus</h3>
+      <h3>Research goals</h3>
       <ul class="list">
-        <li>How people understand financial information.</li>
-        <li>How people make financial decisions.</li>
-        <li>How people seek help when information is confusing.</li>
-        <li>How people navigate financial platforms and resources.</li>
+        <li>Understand financial information and terminology.</li>
+        <li>Identify difficult parts of navigating financial platforms.</li>
+        <li>Learn how people make decisions and seek support.</li>
       </ul>
     </div>
 
     <div class="card">
       <h3>Our approach</h3>
       <p>
-        We created a screener through Tetra, developed a consistent
-        interview script, selected five participants, and interviewed
-        people in our target audience.
+        We used a screener through Tetra to identify participants
+        who fit our research focus, then conducted five interviews
+        using a shared interview guide.
       </p>
     </div>
   </div>
@@ -670,8 +716,8 @@ h2 {
       hard to process and act on.
     </p>
     <div class="artifact-placeholder">
-      ADD YOUR ARTIFACT: Use the original "Who we Talked to" slide
-      or another relevant research visual here.
+      ADD YOUR ARTIFACT: Insert the original "Who we Talked to"
+      slide or another relevant research visual here.
     </div>
   </div>
 
@@ -699,9 +745,11 @@ h2 {
     <article>
       <div class="num">01</div>
       <div>
-        <h3>Frame the opportunity space</h3>
+        <h3>Frame the opportunity</h3>
         <p>
-          Framed the opportunity space and target audience as a team.
+          Defined cognitive accessibility in financial experiences
+          as our problem space and established the audience we
+          wanted to learn from.
         </p>
       </div>
     </article>
@@ -709,9 +757,10 @@ h2 {
     <article>
       <div class="num">02</div>
       <div>
-        <h3>Set up a screener</h3>
+        <h3>Screen and recruit</h3>
         <p>
-          Set up a screener on Tetra to find eligible participants.
+          Created a screener through Tetra to find participants
+          whose experiences aligned with our research focus.
         </p>
       </div>
     </article>
@@ -719,9 +768,11 @@ h2 {
     <article>
       <div class="num">03</div>
       <div>
-        <h3>Develop the interview script</h3>
+        <h3>Develop the interview guide</h3>
         <p>
-          Wrote a consistent interview script to guide the conversations.
+          Prepared consistent questions about financial experiences,
+          challenges, and decision-making while leaving room for
+          follow-up questions.
         </p>
       </div>
     </article>
@@ -731,7 +782,8 @@ h2 {
       <div>
         <h3>Select participants</h3>
         <p>
-          Chose five high-insight participants to move forward with.
+          Reviewed screener responses and selected five participants
+          whose experiences fit our research criteria.
         </p>
       </div>
     </article>
@@ -741,7 +793,8 @@ h2 {
       <div>
         <h3>Conduct interviews</h3>
         <p>
-          Interviewed all five people in our target audience.
+          Interviewed five participants to hear firsthand about
+          their financial experiences, strategies, and challenges.
         </p>
       </div>
     </article>
@@ -751,8 +804,9 @@ h2 {
       <div>
         <h3>Synthesize the research</h3>
         <p>
-          Synthesized insights and built a systems map of the actors
-          involved in money management.
+          Synthesized interview findings to identify recurring
+          patterns and themes, develop personas, and create a
+          system map of factors influencing money management.
         </p>
       </div>
     </article>
@@ -762,8 +816,8 @@ h2 {
       <div>
         <h3>Develop How Might We questions</h3>
         <p>
-          Turned insights into How Might We questions and opportunity
-          areas.
+          Turned research insights into How Might We questions
+          and opportunity areas to guide future experience design.
         </p>
       </div>
     </article>
@@ -772,12 +826,12 @@ h2 {
   <div class="artifact">
     <h3>Research artifacts</h3>
     <p>
-      These shared team artifacts show how we moved from recruiting
-      and interviews into synthesis.
+      These artifacts can help show how the team moved from
+      participant recruitment and interviews into synthesis.
     </p>
 
     <div class="artifact-placeholder">
-      ADD YOUR ARTIFACT: Tetra screener / screener testing.
+      ADD YOUR ARTIFACT: Tetra screener or screener testing.
     </div>
 
     <div class="artifact-placeholder">
@@ -786,10 +840,6 @@ h2 {
 
     <div class="artifact-placeholder">
       ADD YOUR ARTIFACT: Affinity clustering or synthesis work.
-    </div>
-
-    <div class="artifact-placeholder">
-      ADD YOUR ARTIFACT: Systems map.
     </div>
   </div>
 </section>
@@ -806,17 +856,16 @@ h2 {
     when financial information becomes overwhelming.
   </p>
 
-  <!-- COPING PATTERNS: Keep interview evidence in these sections.
-       Do not move all participant quotes into the persona section. -->
+  <!-- Keep interview evidence and quotes with the relevant
+       coping pattern. Persona statements are shown separately below. -->
 
   <div class="patterns">
 
     <div class="pattern">
       <div class="pattern-label">Coping pattern 01</div>
       <h3>Step Away</h3>
-      <p>
-        Postpone or abandon the process.
-      </p>
+      <p>Postpone or abandon the process.</p>
+
       <p style="margin-top:12px">
         Interviewee A opened an investing account but never made
         an investment.
@@ -836,9 +885,8 @@ h2 {
     <div class="pattern">
       <div class="pattern-label">Coping pattern 02</div>
       <h3>Seek Help</h3>
-      <p>
-        Turn to AI, family, or outside explanations.
-      </p>
+      <p>Turn to AI, family, or outside explanations.</p>
+
       <p style="margin-top:12px">
         Interviewee B searched for explanations when financial
         terminology was confusing.
@@ -858,9 +906,8 @@ h2 {
     <div class="pattern">
       <div class="pattern-label">Coping pattern 03</div>
       <h3>Work Around</h3>
-      <p>
-        Break down tasks, repeat steps, and find another way forward.
-      </p>
+      <p>Break down tasks, repeat steps, and find another way forward.</p>
+
       <p style="margin-top:12px">
         Interviewee C used AI and step-by-step guidance when
         financial tasks became complicated.
@@ -880,7 +927,7 @@ h2 {
   </div>
 
 
-  <!-- PERSONAS: Separate from the interview coping-pattern evidence. -->
+  <!-- PERSONAS -->
 
   <div style="margin-top:55px">
     <div class="kicker">Personas</div>
@@ -949,9 +996,7 @@ h2 {
       </div>
 
       <p><strong>Challenge</strong></p>
-      <p>
-        Uncertainty about an outcome.
-      </p>
+      <p>Uncertainty about an outcome.</p>
 
       <p><strong>Critical moment</strong></p>
       <p>
@@ -971,49 +1016,37 @@ h2 {
   </div>
 
 
-  <!-- JOURNEY MAPS -->
+  <!-- JOURNEY MAPS AND SYNTHESIS -->
 
   <div style="margin-top:55px">
     <div class="kicker">Experience across time</div>
     <h2>Three moments. Three coping strategies.</h2>
     <p class="lead">
       Cognitive overload can appear before, during, and after investing.
-      The coping moment can become another demanding part of the journey.
+      The coping moment becomes another demanding part of the journey.
     </p>
   </div>
 
-  <div class="insights">
-    <div class="insight">
+  <div class="journey">
+    <div class="journey-card">
       <small>Before</small>
       <h3>Postpones</h3>
-      <p>
-        Hidden cost: must restart or never begin.
-      </p>
-      <p style="margin-top:8px">
-        Overwhelmed before starting.
-      </p>
+      <p><strong>Hidden cost:</strong> Must restart or never begin.</p>
+      <p>Overwhelmed before starting.</p>
     </div>
 
-    <div class="insight">
+    <div class="journey-card">
       <small>During</small>
       <h3>Seeks more tools</h3>
-      <p>
-        Hidden cost: must process more information.
-      </p>
-      <p style="margin-top:8px">
-        One question leads to more questions.
-      </p>
+      <p><strong>Hidden cost:</strong> Must process more information.</p>
+      <p>One question leads to more questions.</p>
     </div>
 
-    <div class="insight">
+    <div class="journey-card">
       <small>After</small>
       <h3>Checks repeatedly</h3>
-      <p>
-        Hidden cost: encounters more uncertainty.
-      </p>
-      <p style="margin-top:8px">
-        The decision is made, but the cognitive work continues.
-      </p>
+      <p><strong>Hidden cost:</strong> Encounters more uncertainty.</p>
+      <p>The decision is made, but the cognitive work continues.</p>
     </div>
   </div>
 
@@ -1038,6 +1071,73 @@ h2 {
   </div>
 
 
+  <!-- ORIGINAL WEBSITE SYSTEM MAP -->
+
+  <div class="artifact">
+    <h3>System map</h3>
+    <p>
+      The system map shows the wider context and factors that influence
+      how someone manages money.
+    </p>
+
+    <div class="system-map-image">
+      <img
+        src="Screenshot 2026-11-29 195450.png"
+        alt="System map showing factors that influence money management"
+      >
+    </div>
+
+    <p class="note">
+      If the image does not appear, check that
+      Screenshot 2026-11-29 195450.png is still in the repository
+      alongside index.html.
+    </p>
+  </div>
+
+
+  <!-- ANALYSIS OF SYNTHESIS -->
+
+  <div style="margin-top:45px">
+    <div class="kicker">Analysis of synthesis</div>
+    <h2>The coping moment becomes another demanding part of the journey.</h2>
+  </div>
+
+  <div class="insights">
+    <div class="insight">
+      <small>Before</small>
+      <h3>Seek Guidance</h3>
+      <p>
+        Find resources, compare advice, and decide what information
+        applies.
+      </p>
+    </div>
+
+    <div class="insight">
+      <small>During</small>
+      <h3>Switch Tools</h3>
+      <p>
+        Keep track of the task while moving between sources
+        of information.
+      </p>
+    </div>
+
+    <div class="insight">
+      <small>After</small>
+      <h3>Recheck Decisions</h3>
+      <p>
+        Interpret, evaluate, and reconsider earlier decisions.
+      </p>
+    </div>
+  </div>
+
+  <div class="artifact">
+    <h3>Needs hierarchy</h3>
+    <div class="artifact-placeholder">
+      ADD YOUR ARTIFACT: Insert the original Needs Hierarchy visual.
+    </div>
+  </div>
+
+
   <!-- CENTRAL FINDING -->
 
   <div class="problem" style="margin-top:35px">
@@ -1052,13 +1152,6 @@ h2 {
       Additional information leads to more decisions and more
       mental effort.
     </p>
-  </div>
-
-  <div class="artifact">
-    <h3>Needs hierarchy</h3>
-    <div class="artifact-placeholder">
-      ADD YOUR ARTIFACT: Insert the original Needs Hierarchy visual.
-    </div>
   </div>
 
 </section>
@@ -1211,7 +1304,7 @@ h2 {
 </section>
 
 
-<!-- 07: MY CONTRIBUTION AND REFLECTION -->
+<!-- 07: CONTRIBUTION AND REFLECTION -->
 
 <section id="reflection">
   <div class="kicker">07 / My Contribution &amp; Reflection</div>
@@ -1246,9 +1339,8 @@ h2 {
     <div class="card soft">
       <h3>Shared ownership</h3>
       <p>
-        The screener, interview guide, affinity clustering,
-        systems map, journeys, and opportunity areas were
-        developed as team work.
+        The screener, interview guide, synthesis, systems map,
+        journeys, and opportunity areas were developed as team work.
       </p>
     </div>
   </div>
@@ -1271,9 +1363,9 @@ h2 {
 
     <p>
       A white-label mockup can help participants explain their
-      thinking without sharing their own accounts. Clustering
-      helped us identify patterns and translate them into HMW
-      questions and opportunity areas.
+      thinking without sharing their own accounts. Synthesizing
+      findings helped us identify patterns and translate them
+      into HMW questions and opportunity areas.
     </p>
   </div>
 
@@ -1288,8 +1380,8 @@ h2 {
   <div class="placeholder">
     <strong>Add your content: next steps</strong>
     Add what you would want to investigate or explore next based
-    on the research. Keep this separate from the opportunity areas
-    already identified by the team.
+    on the research. Keep this separate from the four opportunity
+    areas already identified by the team.
   </div>
 
   <div class="problem" style="margin-top:25px">
@@ -1309,10 +1401,9 @@ h2 {
 </main>
 
 <footer class="footer">
-  <b>The Hidden Cost of Investing</b>
+  <b>Making Investing Feel a Little Less Overwhelming</b>
   <small>Research &amp; Experience Design for Cognitive Accessibility · DESIGNTK 520</small>
 </footer>
 
 </body>
 </html>
-
