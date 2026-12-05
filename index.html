@@ -187,6 +187,88 @@ h2 {
   padding: 17px;
 }
 
+  .screenshot {
+  margin: 18px 0 24px;
+  padding: 18px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+}
+
+.screenshot-frame {
+  width: 100%;
+  min-height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--pale);
+  border: 1px dashed #9db8a4;
+  border-radius: 12px;
+}
+
+.screenshot-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 650px;
+  object-fit: contain;
+}
+
+.screenshot figcaption {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: .88rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.principles-box,
+.opportunities-box {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 25px;
+  margin-top: 25px;
+  box-shadow: 0 12px 40px #123d2c0c;
+}
+
+.principles-box {
+  padding: 28px;
+}
+
+.opportunities-box {
+  padding: 20px;
+  margin-top: 20px;
+}
+
+.principles-box > h3,
+.opportunities-box > h3 {
+  color: var(--forest);
+  margin: 0 0 8px;
+}
+
+.principles-box > p,
+.opportunities-box > p {
+  color: #607166;
+  margin: 0 0 16px;
+}
+
+.opportunities-box .opps {
+  margin-top: 16px;
+}
+
+.opportunities-box .opp {
+  min-height: 145px;
+  padding: 18px;
+}
+
+@media(max-width:800px) {
+  .principles-box,
+  .opportunities-box {
+    padding: 18px;
+  }
+}
 .stat b {
   display: block;
   color: var(--green);
@@ -698,7 +780,8 @@ h2 {
       <div>
         <h3>Determine the scope</h3>
         <p>
-          Select one of the five different types of accesibility lens: Auditory, Cognitive, Physical, Speech, Visual. <small>We as a groupl selected cognitive because we felt it had a huge range of possibilites to look into for research and opportunites.</small>  
+          Select one of the five different types of accesibility lens: Auditory, Cognitive, Physical, Speech, Visual. 
+          <p><small>We as a groupl selected cognitive because we felt it had a huge range of possibilites to look into for research and opportunites.</small></p>  
         </p>
       </div>
     </article>
@@ -707,7 +790,7 @@ h2 {
       <div>
         <h3>Frame the opportunity</h3>
         <p>
-          Determine what scope of cognitive accessibility we wanted to look into. <small> We as a group decided we wanted to look into cognitive symptoms rather than a certain condition because of the overlap with symptoms within so many cognitive disabilites.</small>
+          Determine what scope of cognitive accessibility we wanted to look into. <p><small> We as a group decided we wanted to look into cognitive symptoms rather than a certain condition because of the overlap with symptoms within so many cognitive disabilites.</small></p>
         </p>
       </div>
     </article>
@@ -717,7 +800,7 @@ h2 {
       <div>
         <h3>Screen and recruit</h3>
         <p>
-          Create a screener through Tetra to find participants whose experiences aligned with our research focus. <small>This was due to Terta having screener questions, from this we asked very specific questions that fit our research goal.</small> 
+          Create a screener through Tetra to find participants whose experiences aligned with our research focus. <p><small>This was due to Terta having screener questions, from this we asked very specific questions that fit our research goal.</small></p>
         </p>
       </div>
     </article>
@@ -737,7 +820,7 @@ h2 {
       <div>
         <h3>Select participants</h3>
         <p>
-          Reviewed screener responses and selected five participants whose experiences best fit our research criteria. <small>Tetra has a section that lists the % qualified so we as a group looked at those that were 100% qualified and selected 5 top people from that. </small>
+          Reviewed screener responses and selected five participants whose experiences best fit our research criteria. <p><small>Tetra has a section that lists the % qualified so we as a group looked at those that were 100% qualified and selected 5 top people from that. </small></p>
         </p>
       </div>
     </article>
@@ -747,7 +830,7 @@ h2 {
       <div>
         <h3>Conduct interviews</h3>
         <p>
-          Interview the five participants to hear about their financial experiences, workarounds, and challenges. <small>Everyone on the group spoke during at least one interview, while those rest available took notes.</small>
+          Interview the five participants to hear about their financial experiences, workarounds, and challenges.<p><small>Everyone on the group spoke during at least one interview, while those rest available took notes.</small></p>
         </p>
       </div>
     </article>
@@ -772,32 +855,42 @@ h2 {
       </div>
     </article>
   </div>
+<div class="artifact">
+  <h3>Research artifacts</h3>
+  <p>
+    These images below show the steps we took and how we got from cognitive accessibility to the opportunity areas.
+  </p>
 
-  <div class="artifact">
-    <h3>Research artifacts</h3>
-    <p>
-      These images below show the steps we took and how we got from cognitive accessibility to the opportunity areas.
-    </p>
-
-    <div class="artifact-placeholder">
-      ADD YOUR ARTIFACT: Research questions, research goal, and research plan.
+  <figure class="screenshot">
+    <div class="screenshot-frame">
+      <img src="SCREENSHOT_NAME.png" alt="Research questions, research goal, and research plan">
     </div>
+    <figcaption>Research questions, research goal, and research plan.</figcaption>
+  </figure>
 
-    <div class="artifact-placeholder">
-      ADD YOUR ARTIFACT: Screener tests.
+  <figure class="screenshot">
+    <div class="screenshot-frame">
+      <img src="SCREENSHOT_NAME.png" alt="Screener tests">
     </div>
+    <figcaption>Screener tests.</figcaption>
+  </figure>
 
-    <div class="artifact-placeholder">
-      ADD YOUR ARTIFACT: Affinity clustering.
+  <figure class="screenshot">
+    <div class="screenshot-frame">
+      <img src="SCREENSHOT_NAME.png" alt="Affinity clustering">
     </div>
+    <figcaption>Affinity clustering.</figcaption>
+  </figure>
 
-    <div class="artifact-placeholder">
-<div class="system-map-image">
-      <img
-        src="Screenshot 2026-11-29 195450.png"
-        alt="Team systems map showing factors that influence money management"
-      >
-    </div>    </div>
+  <figure class="screenshot">
+    <div class="screenshot-frame">
+      <img src="SCREENSHOT_NAME.png" alt="Team systems map showing factors that influence money management">
+    </div>
+    <figcaption>System map showing factors that influence money management.</figcaption>
+  </figure>
+</div>
+
+  
   </div>
 </section>
 
@@ -937,24 +1030,37 @@ h2 {
     </p>
   </div>
 
-  <div class="artifact">
+<div class="artifact">
 
-    <div class="artifact-placeholder">
-      ADD YOUR ARTIFACT: Journey Map — Before (Anna).
+  <figure class="screenshot">
+    <div class="screenshot-frame">
+      <img src="SCREENSHOT_NAME.png" alt="Journey Map — Before (Anna)">
     </div>
+    <figcaption>Journey Map — Before (Anna).</figcaption>
+  </figure>
 
-    <div class="artifact-placeholder">
-      ADD YOUR ARTIFACT: Journey Map — During (Daniel).
+  <figure class="screenshot">
+    <div class="screenshot-frame">
+      <img src="SCREENSHOT_NAME.png" alt="Journey Map — During (Daniel)">
     </div>
+    <figcaption>Journey Map — During (Daniel).</figcaption>
+  </figure>
 
-    <div class="artifact-placeholder">
-      ADD YOUR ARTIFACT: Journey Map — After (Sarah).
+  <figure class="screenshot">
+    <div class="screenshot-frame">
+      <img src="SCREENSHOT_NAME.png" alt="Journey Map — After (Sarah)">
     </div>
+    <figcaption>Journey Map — After (Sarah).</figcaption>
+  </figure>
 
-    <div class="artifact-placeholder">
-      ADD YOUR ARTIFACT: Journey Map Synthesis.
+  <figure class="screenshot">
+    <div class="screenshot-frame">
+      <img src="SCREENSHOT_NAME.png" alt="Journey Map Synthesis">
     </div>
-  </div>
+    <figcaption>Journey Map Synthesis.</figcaption>
+  </figure>
+
+</div>
 
   </div>
 
@@ -965,10 +1071,15 @@ h2 {
 happens when they try to manage that overwhelm.</p>
   </div>
   <div class="artifact">
-    <h3>Needs hierarchy</h3>
-    <div class="artifact-placeholder">
-      ADD YOUR ARTIFACT: Insert the original Needs Hierarchy visual.
+  <h3>Needs hierarchy</h3>
+
+  <figure class="screenshot">
+    <div class="screenshot-frame">
+      <img src="SCREENSHOT_NAME.png" alt="Needs hierarchy">
     </div>
+    <figcaption>Needs hierarchy.</figcaption>
+  </figure>
+</div>
   </div>
 
   <div class="problem" style="margin-top:35px">
@@ -1005,31 +1116,39 @@ happens when they try to manage that overwhelm.</p>
   </div>
 
   <div style="margin-top:30px">
-    <h3 style="color:var(--forest)">Design principles</h3>
-<p>Based on the How Might We questions, research, interviews, and personas we wanted to keep these in mind as we go into semester 2.</p>
-    <div class="principles">
-      <div class="principle">
-        <h3>RECOGNIZE</h3>
-        <p>Provide timely support before investors must seek relief on their own.
-        </p>
-      </div>
+<div class="principles-box">
+  <h3>Design principles</h3>
+  <p>Based on the How Might We questions, research, interviews, and personas we wanted to keep these in mind as we go into semester 2.</p>
 
-      <div class="principle">
-        <h3>PERSONALIZE</h3>
-        <p>Deliver personalized assistance that reduces mental effort without sacrificing information
-        </p>
-      </div>
+  <div class="principles">
 
-      <div class="principle">
-        <h3>STEER</h3>
-        <p>Allow investors to remain in control of when and how they receive support.
-        </p>
-      </div>
+    <div class="principle">
+      <h3>RECOGNIZE</h3>
+      <p>Provide timely support before investors must seek relief on their own.
+      </p>
     </div>
+
+    <div class="principle">
+      <h3>PERSONALIZE</h3>
+      <p>Deliver personalized assistance that reduces mental effort without sacrificing information
+      </p>
+    </div>
+
+    <div class="principle">
+      <h3>STEER</h3>
+      <p>Allow investors to remain in control of when and how they receive support.
+      </p>
+    </div>
+
   </div>
+</div>
+
+<div class="opportunities-box">
+  <h3>Opportunity Areas</h3>
+  <p>We identified four opportunity areas for making financial information easier to process and navigate based on our the HMW, design principles, and research we did.</p>
 
   <div class="opps">
-<p>We identified four opportunity areas for making financial information easier to process and navigate based on our the HMW, design principles, and research we did.</p>
+
     <div class="opp">
       <div class="icon">↗</div>
       <h3>01. Information Overload</h3>
@@ -1062,6 +1181,8 @@ happens when they try to manage that overwhelm.</p>
       </p>
     </div>
 
+  </div>
+</div>
   </div>
 
 </section>
